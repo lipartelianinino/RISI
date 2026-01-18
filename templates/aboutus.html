@@ -1,0 +1,31 @@
+{% extends "bases.html" %}
+
+{% block title %}
+Aout Us
+{% endblock %}
+<body>
+{% block body %}
+<div class="min-vh-100 d-flex justify-content-center align-items-center"
+     style="background-image: url('{{ url_for('static', filename='images/aboutusbg.jpg') }}');
+            background-size: cover;
+            background-position: center;">
+
+  <div class="card p-4 shadow-lg bg-dark text-white" style="max-width: 500px;">
+    <h2 class="text-center mb-3" style="font-family: 'Playfair Display', serif;">
+  About Us
+</h2>
+    <p class="text-center" style="font-family: 'Inter', sans-serif;">
+      Choosing a place to spend your time can be quite hard, especially when you want to try something new. our website helps people find restaurants, read honest reviews and review themselves.
+    </p>
+</div>
+
+
+</div>
+
+
+</div>
+
+
+{% endblock %}
+</body>
+</html>

@@ -1,0 +1,39 @@
+{% extends "bases.html" %}
+
+{% block title %}Browse{% endblock %}
+
+{% block body %}
+
+
+
+<div class="d-flex flex-wrap gap-4 justify-content-center mt-4">
+    {% for restaurant in restaurants %}
+    <div class="card" style="width: 18rem;">
+        <img src="{{ url_for('static', filename='img/' ~ restaurant.img) }}"
+             class="card-img-top"
+             alt="{{ restaurant.name }}">
+
+        <div class="card-body">
+            <h5 class="card-title">{{ restaurant.name }}</h5>
+            <p class="card-text">{{ restaurant.address }}</p>
+
+            <div class="d-flex gap-2">
+                <a href="{{ url_for('detailed', id=restaurant.id) }}" class="btn btn-primary">View</a>
+
+
+                {% if current_user.role == "Admin" %}
+                <form action="{{ url_for('delete_restaurant', restaurant_id=restaurant.id) }}"
+                      method="POST" class="m-0">
+                    <button type="submit" class="btn btn-danger">
+                        Delete
+                    </button>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+
+{% endblock %}

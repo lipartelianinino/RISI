@@ -1,0 +1,59 @@
+{% extends "bases.html" %}
+
+{% block title %}
+Login Page
+{% endblock%}
+
+{% block body %}
+<form
+  class="min-vh-100 d-flex flex-column justify-content-center align-items-center"
+  style="background-image: url('{{ url_for('static', filename='images/signinbg.jpg') }}');
+         background-size: cover;
+         background-position: center;"
+  method="post">
+
+
+  {{ form.hidden_tag() }}
+  {% for errors in form.errors.values() %}
+    <div class="alert alert-danger">
+    {% for error in errors %}
+        * {{ error }}
+    {% endfor %}
+    </div>
+  {% endfor %}
+
+
+  <div class="card p-4 shadow-lg text-white"
+       style="max-width: 600px; width: 90%;
+              background-color: rgba(0,0,0,0.4);
+              backdrop-filter: blur(8px);
+              border-radius: 15px;
+              box-shadow: 0 8px 30px rgba(0,0,0,0.7);">
+
+    <div class="mb-3">
+      {{ form.username(class="form-control", placeholder=form.username.label.text) }}
+    </div>
+
+    <div class="mb-3">
+      {{ form.password(class="form-control", placeholder=form.password.label.text) }}
+    </div>
+
+
+
+    <div class="d-grid mb-3">
+      {{ form.Login(class="form-control btn btn-dark") }}
+    </div>
+
+     <div class="mb-3 text-center">
+    <p class="text-muted">
+        Don't have an account? <a href="/signin">Sign In</a>
+    </p>
+</div>
+
+  </div>
+</form>
+
+
+
+
+{% endblock %}
